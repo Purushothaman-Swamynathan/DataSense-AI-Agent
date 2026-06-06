@@ -1,10 +1,12 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
+from agents.charts import histogram
 from agents.data_agent import dataset_summary
 from agents.insight_agent import generate_insights
 from agents.qa_agent import answer_question
-from agents.charts import histogram
+from agents.reasoning_agent import reasoning_pipeline
+from reports.report_agent import create_report
 
 st.set_page_config(
     page_title="DataSense AI Agent",
@@ -110,8 +112,20 @@ if uploaded_file is not None:
 
         st.dataframe(missing_df)
 
+
+
         # Ask My Data
         st.subheader("Ask My Data")
+
+        st.info("""
+               Example Questions:
+
+               • How many rows?
+               • How many columns?
+               • Missing values?
+               • Duplicate rows?
+               • What is the dataset shape?
+               """)
 
         question = st.text_input(
             "Ask a question"
@@ -130,4 +144,29 @@ if uploaded_file is not None:
 
         st.error(
             f"Error loading file: {str(e)}"
+        )
+
+st.subheader("PDF Report")
+
+if st.button("Generate Report"):
+
+    report_path = create_report(
+        summary,
+        insights
+    )
+
+    st.success(
+        "Report Generated Successfully"
+    )
+
+    with open(
+        report_path,
+        "rb"
+    ) as file:
+
+        st.download_button(
+            label="Download PDF Report",
+            data=file,
+            file_name="DataSense_Report.pdf",
+            mime="application/pdf"
         )

@@ -2,10 +2,26 @@ def answer_question(df, question):
 
     question = question.lower()
 
-    if "rows" in question:
-        return f"Dataset has {len(df)} rows"
+    if "row" in question:
+        return f"Dataset contains {len(df)} rows."
 
-    if "columns" in question:
-        return f"Dataset has {len(df.columns)} columns"
+    elif "column" in question:
+        return f"Dataset contains {len(df.columns)} columns."
 
-    return "Question not understood"
+    elif "missing" in question:
+        return f"Dataset contains {df.isnull().sum().sum()} missing values."
+
+    elif "duplicate" in question:
+        return f"Dataset contains {df.duplicated().sum()} duplicate rows."
+
+    elif "shape" in question:
+        return f"Dataset shape is {df.shape}"
+
+    else:
+        return """
+        Try asking:
+        • How many rows?
+        • How many columns?
+        • Missing values?
+        • Duplicate rows?
+        """
