@@ -40,7 +40,7 @@ The system uses multiple specialized agents that collaborate to analyze datasets
 ### Architecture Diagram
 
 <p align="center">
-  <img src="img.png" style="width: 10%;" />
+  <img src="img.png" style="width: 30%;" />
 </p>
 
 ---
